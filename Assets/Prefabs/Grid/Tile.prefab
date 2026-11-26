@@ -102,13 +102,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28e76c6fbe25071438d4223638ac7edf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _baseColour: {r: 0.46652734, g: 0.8396226, b: 0.40792987, a: 0}
-  _offsetColour: {r: 0.30919084, g: 0.8207547, b: 0.22841759, a: 1}
+  _baseColour: {r: 0, g: 0, b: 0, a: 1}
+  _offsetColour: {r: 0.09803922, g: 0.09803922, b: 0.09803922, a: 1}
   _overrideColour: {r: 0, g: 0, b: 0, a: 0}
   _renderer: {fileID: 9046268391886337394}
   _gridManager: {fileID: 0}
   _towerManager: {fileID: 0}
   _attachPoint: {fileID: 28076412315428536}
+  _currentTower: {fileID: 0}
+  _econ: {fileID: 0}
+  _canPlaceOn: 0
+  _type: 0
+  _global: {fileID: 0}
 --- !u!65 &3156228126023650075
 BoxCollider:
   m_ObjectHideFlags: 0

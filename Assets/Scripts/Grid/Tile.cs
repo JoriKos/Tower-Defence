@@ -1,8 +1,18 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+public enum TileType
+{
+    Undefined, // Should never be this
+    Standard,
+    Path,
+    Inaccessible
+}
+
 public class Tile : MonoBehaviour
 {
+    // Serialized
     [SerializeField] private Color _baseColour, _offsetColour, _overrideColour;
     [SerializeField] private MeshRenderer _renderer;
     [SerializeField] private GridManager _gridManager;
@@ -11,20 +21,22 @@ public class Tile : MonoBehaviour
     [SerializeField] private GameObject _currentTower;
     [SerializeField] private Economy _econ;
     [SerializeField] private bool _canPlaceOn;
-    bool _isOffSet;
+    [SerializeField] private TileType _type;
+    [SerializeField] private Global _global;
+
+    // Private
+    private bool _isOffSet;
+
+    // Properties
+    public TileType TType { get { return _type; } set { _type = value; } }
 
     private void Awake()
     {
         _gridManager = GameObject.Find("GridManager").GetComponent<GridManager>();
         _towerManager = GameObject.Find("TowerManager").GetComponent<TowerManager>();
-        _econ = GameObject.Find("GameManager").GetComponent<Economy>();
-    }
-
-    public void SetColour(bool isOffSet)
-    {
-        _isOffSet = isOffSet;
-        // Add override support
-        _renderer.material.color = isOffSet ? _offsetColour : _baseColour;
+        GameObject gameManagerObject = GameObject.Find("GameManager");
+        _econ = gameManagerObject.GetComponent<Economy>();
+        _global= gameManagerObject.GetComponent<Global>();
     }
 
     private void OnMouseOver()
@@ -57,5 +69,18 @@ public class Tile : MonoBehaviour
             else //Replace with error of some kind
                 return;
         }
+    }
+
+    public void InitialiseTile(bool isOffSet)
+    {
+        _baseColour = _global.TileColours[(double)_type];
+        _offsetColour = _global.TileColours[(double)_type + 0.5];
+        Debug.Log(_global.TileColours[(double)_type + 0.5]);
+        Debug.Log(_offsetColour);
+
+        _isOffSet = isOffSet;
+
+        // TODO: Add override support
+        _renderer.material.color = isOffSet ? _offsetColour : _baseColour;
     }
 }

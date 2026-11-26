@@ -24,7 +24,7 @@ public class GridManager : MonoBehaviour
                 newTile.transform.parent = transform;
 
                 bool isOffSet = (x % 2 == 0 && z % 2 != 0) || (x % 2 != 0 && z % 2 == 0);
-                newTile.SetColour(isOffSet);
+                newTile.InitialiseTile(isOffSet);
             }
         }
     }
