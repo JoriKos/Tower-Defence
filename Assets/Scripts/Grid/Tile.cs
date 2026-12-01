@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -57,7 +56,7 @@ public class Tile : MonoBehaviour
         
         if (Input.GetMouseButtonDown(0))
         {
-            //If a tower is selected, no tower has been placed, not hovering over a gameobject, and we have the money
+            // If a tower is selected, no tower has been placed, not hovering over a gameobject, and we have the money
             if (_towerManager.CurrentTower && !_currentTower && EventSystem.current.IsPointerOverGameObject() == false &&
                 _econ.GetMoney() >= _econ.TowerCost[_towerManager.CurrentTower.name])
             {
@@ -66,7 +65,7 @@ public class Tile : MonoBehaviour
                 _currentTower.name = _towerManager.CurrentTower.name;
                 _econ.AddMoney(-_currentTower.GetComponent<TowerBase>().Value);
             }
-            else //Replace with error of some kind
+            else // Replace with error of some kind
                 return;
         }
     }
@@ -75,8 +74,6 @@ public class Tile : MonoBehaviour
     {
         _baseColour = _global.TileColours[(double)_type];
         _offsetColour = _global.TileColours[(double)_type + 0.5];
-        Debug.Log(_global.TileColours[(double)_type + 0.5]);
-        Debug.Log(_offsetColour);
 
         _isOffSet = isOffSet;
 
