@@ -70,14 +70,11 @@ public class Tile : MonoBehaviour
         }
     }
 
-    public void InitialiseTile(bool isOffSet)
+    public void InitialiseTile()
     {
-        _baseColour = _global.TileColours[(double)_type];
-        _offsetColour = _global.TileColours[(double)_type + 0.5];
-
-        _isOffSet = isOffSet;
+        _baseColour = _global.TileColours[(int)_type];
 
         // TODO: Add override support
-        _renderer.material.color = isOffSet ? _offsetColour : _baseColour;
+        _renderer.material.color = _baseColour;
     }
 }

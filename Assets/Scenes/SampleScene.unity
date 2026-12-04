@@ -626,8 +626,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _width: 10
   _height: 10
-  _tilePrefab: {fileID: 5684280622620217670, guid: c9e3255092171ab43a551ce0e1f91f39, type: 3}
   _selectedTile: {fileID: 0}
+  _tilePrefabs:
+  - {fileID: 1551079545365413746, guid: 45a07a085075f424e86b8b5134411c7c, type: 3}
+  - {fileID: 1551079545365413746, guid: c9e3255092171ab43a551ce0e1f91f39, type: 3}
+  - {fileID: 1551079545365413746, guid: 218c7a40585ee5e429257e507fb9b2ce, type: 3}
+  - {fileID: 1551079545365413746, guid: 8222500129bf86c49ad47bb642215dd2, type: 3}
+  _mapSaver: {fileID: 1503916844}
 --- !u!4 &419632017
 Transform:
   m_ObjectHideFlags: 0
